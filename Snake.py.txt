@@ -1,0 +1,98 @@
+
+
+snake = []
+length = 1
+
+x = 200
+y = 200
+
+dx = 20
+dy = 0
+
+foodX = 100
+foodY = 100
+
+gameOver = False
+
+
+def setup():
+    size(600, 400)
+    frameRate(10)
+
+    global snake
+    snake.append([x, y])
+
+
+def draw():
+    global x, y
+    global foodX, foodY
+    global length
+    global gameOver
+
+    background(0)
+
+    if gameOver:
+        fill(255, 0, 0)
+        textSize(30)
+        text("GAME OVER", 220, 200)
+        return
+
+    x = x + dx
+    y = y + dy
+
+
+    if x < 0 or x >= width or y < 0 or y >= height:
+        gameOver = True
+
+
+    snake.append([x, y])
+
+  
+    while len(snake) > length:
+        snake.pop(0)
+
+
+    for part in snake[:-1]:
+        if part[0] == x and part[1] == y:
+            gameOver = True
+
+
+    fill(0, 255, 0)
+
+    for part in snake:
+        rect(part[0], part[1], 20, 20)
+
+    fill(255, 0, 0)
+    rect(foodX, foodY, 20, 20)
+
+
+    if x == foodX and y == foodY:
+        length += 1
+
+        foodX = int(random(width / 20)) * 20
+        foodY = int(random(height / 20)) * 20
+
+
+    fill(255)
+    textSize(20)
+    text("Score: " + str(length - 1), 10, 25)
+
+
+def keyPressed():
+    global dx, dy
+
+    if keyCode == LEFT:
+        dx = -20
+        dy = 0
+
+    elif keyCode == RIGHT:
+        dx = 20
+        dy = 0
+
+    elif keyCode == UP:
+        dx = 0
+        dy = -20
+
+    elif keyCode == DOWN:
+        dx = 0
+        dy = 20
